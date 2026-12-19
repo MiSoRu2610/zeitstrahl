@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zeitstrahl">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#2f6f8f">
 <style>
   :root {
@@ -160,7 +160,7 @@
 <main>
   <div id="hint"></div>
   <div id="view"></div>
-  <p class="meta" style="text-align:center;font-size:.75rem">App-Version 6 · 19.12.2026</p>
+  <p class="meta" style="text-align:center;font-size:.75rem">App-Version 8 · 19.12.2026</p>
 </main>
 
 <script>
@@ -426,7 +426,7 @@ function render() {
   document.getElementById("view").innerHTML = state.tab === "overview" ? viewOverview() : state.tab === "archive" ? viewArchive() : viewPatient();
   if (state.scrollTo) {   // Ansicht zur Auswahl / zum Bearbeiten-Formular springen lassen, nach dem Speichern nach oben
     const t = state.scrollTo; state.scrollTo = null;
-    const go = () => { if (t === "top") window.scrollTo({ top: 0, behavior: "smooth" }); else { const el = document.getElementById(t); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); } };
+    const go = () => { if (t === "top") window.scrollTo({ top: 0, behavior: "smooth" }); else { const el = document.getElementById(t); if (el) { const y = el.getBoundingClientRect().top + window.pageYOffset - Math.round(window.innerHeight * 0.3); window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } } };
     if (typeof requestAnimationFrame === "function") requestAnimationFrame(go);
   }
 }
