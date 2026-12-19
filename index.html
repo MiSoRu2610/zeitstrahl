@@ -47,7 +47,8 @@
   button.ghost { background: none; border: 1px solid var(--line); padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: .9rem; color: var(--text); }
   button.danger { color: var(--danger); }
   form .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-  form label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); gap: 4px; flex: 1; min-width: 130px; }
+  form label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); gap: 4px; flex: 1 1 130px; min-width: 0; }
+  input[type=date] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; min-height: 42px; text-align: left; }
   input, select, textarea { font: inherit; font-size: 16px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); width: 100%; }
   textarea { min-height: 70px; resize: vertical; }
   .phead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
@@ -62,13 +63,25 @@
   .chips input { width: auto; }
   .field-title { font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
   /* Termin eintragen */
-  .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .chips.tight { gap: 6px; align-items: center; }
+  .chips.tight label.chip { position: relative; padding: 9px 11px; font-size: .95rem; }
+  .chips.tight label.chip input { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; }
+  .chips.tight input[type=number] { width: 78px; padding: 9px 8px; }
+  .fhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  form label.dt { flex: none; flex-direction: row; align-items: center; gap: 8px; margin-bottom: 10px; }
+  form label.dt input, form label.dt select { flex: 1; min-width: 0; width: auto; }
+  .subchips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .subchips button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 10px; font-size: .9rem; cursor: pointer; color: var(--text); }
+  .subchips button.on { border-color: var(--accent); background: #eaf4f8; font-weight: 600; }
+  .linkb { background: none; border: 0; padding: 0; font: inherit; font-size: .9rem; color: var(--muted); cursor: pointer; }
+  .helpline { margin: 8px 0 0; font-size: .82rem; }
   .sortbar { display: flex; gap: 6px; margin-bottom: 10px; }
   .sortbar button { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 4px; font-size: .85rem; cursor: pointer; color: var(--text); white-space: nowrap; }
   .sortbar button.on { border-color: var(--accent); background: #eaf4f8; color: var(--accent-d); font-weight: 600; }
-  .kind b { display: block; font-size: .95rem; overflow-wrap: anywhere; }
-  .kind { min-width: 0; text-align: left; padding: 14px 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; font-size: 1rem; cursor: pointer; color: var(--text); }
-  .kind small { display: block; color: var(--muted); font-size: .78rem; margin-top: 2px; }
+  .kind { position: relative; min-width: 0; text-align: center; padding: 15px 2px 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; font-size: .92rem; font-weight: 600; cursor: pointer; color: var(--text); overflow-wrap: anywhere; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .kind sup { font-size: .62em; line-height: 0; }
+  .kind .ibtn { position: absolute; top: 0; right: 0; padding: 3px 6px 9px 9px; font-size: .68rem; font-weight: 400; color: var(--muted); line-height: 1; }
   .kind.rec { border-color: var(--accent); background: #eaf4f8; }
   /* Abschnitt */
   .sec { border-left: 6px solid var(--lv); }
@@ -147,7 +160,7 @@
 <main>
   <div id="hint"></div>
   <div id="view"></div>
-  <p class="meta" style="text-align:center;font-size:.75rem">App-Version 5 · 11.12.2026</p>
+  <p class="meta" style="text-align:center;font-size:.75rem">App-Version 6 · 19.12.2026</p>
 </main>
 
 <script>
@@ -172,15 +185,17 @@ const TYPES = {
   erst:    { label: "Therapiebeginn",           color: "#2f6f8f" },
   sprech:  { label: "Sprechstunde",           color: "#8fa3b5" },
   proba:   { label: "Probatorik",             color: "#3aa6a0" },
-  sitzung: { label: "Richtlinientherapie",    color: "#6b7785" },
-  akut:    { label: "Akuttherapie",           color: "#e0627a" },
-  einzel:  { label: "Einzelgespräch",         color: "#a0629b" },
+  sitzung: { label: "RL-Thie",                color: "#6b7785" },
+  gruppe:  { label: "Gruppe",                 color: "#b0762b" },
+  akut:    { label: "Akut-Thie",              color: "#e0627a" },
+  einzel:  { label: "PTG",                    color: "#a0629b" },
+  notiz:   { label: "Notiz",                  color: "#9aa5b1" },
   antrag:  { label: "Antrag / Bericht",       color: "#7b6bb0" },
   abschnitt:{ label: "Neuer Abschnitt",       color: "#d08a1e" },
   pause:   { label: "Pause",                  color: "#9aa5b1" },
   abschluss:{ label: "Abschluss",             color: "#222f3e" }
 };
-const QUICK = ["sitzung", "sprech", "proba", "einzel", "akut"]; // zählen Kontingente, keine Punkte im Gesamt-Zeitstrahl
+const QUICK = ["sitzung", "gruppe", "sprech", "proba", "einzel", "akut", "notiz"]; // zählen Kontingente, keine Punkte im Gesamt-Zeitstrahl
 // Erinnerungen: ab dieser Anzahl (Sprechstunde: Termine, sonst Stunden; Doppelstunde = 2) erscheint der Hinweis
 const TRIG = {
   sprech: [{ at: 2, kind: "antrag" }],
@@ -200,7 +215,7 @@ function defaultLimits() { return Object.fromEntries(SECS.map(s => [s.k, s.limit
 let db = load();
 /* Erster laufender Patient (Archivierte zählen nicht) */
 function firstSel() { return (db.patients.find(p => p.status !== "abgeschlossen") || {}).id || null; }
-let state = { tab: "overview", sel: firstSel(), secPre: null, editPatient: false, editEvent: null, showEventForm: false, newPatient: false, showSecForm: false, showStartForm: false, add: null };
+let state = { tab: "overview", sel: firstSel(), editPatient: false, editEvent: null, showEventForm: false, newPatient: false, showStartForm: false, add: null, scrollTo: null };
 
 function load() {
   let d = null;
@@ -235,11 +250,13 @@ function migrate(d) {
     });
     // Jede Richtlinien-Sitzung gehört fest zu einem Abschnitt (Feld "sec"). Fehlt es oder gibt es den Abschnitt nicht mehr: nach Datum zuordnen.
     p.events.forEach(e => {
-      if (e.type === "sitzung" && !p.sections.some(s => s.key === e.sec)) e.sec = secAt(p, e.date);
+      if (isRL(e) && !p.sections.some(s => s.key === e.sec)) e.sec = secAt(p, e.date);
     });
   });
   return d;
 }
+/* Richtlinien-Stunden, die fest einem Abschnitt zugeordnet sind: RL-Thie und Gruppe */
+function isRL(e) { return e.type === "sitzung" || e.type === "gruppe"; }
 /* Zu welchem Abschnitt gehört eine Richtlinien-Sitzung an diesem Datum?
    Nur Therapie-Abschnitte zählen (nicht Sprechstunde/Probatorik). Liegt das Datum vor dem ersten Therapie-Abschnitt, kommt sie in diesen. */
 function secAt(p, date) {
@@ -251,7 +268,7 @@ function secAt(p, date) {
   return hit.key;
 }
 function recalcSec(p) {
-  p.events.forEach(e => { if (e.type === "sitzung") e.sec = secAt(p, e.date); });
+  p.events.forEach(e => { if (isRL(e)) e.sec = secAt(p, e.date); });
   save();
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(db)); }
@@ -282,7 +299,7 @@ function usedIn(p, key) {
   if (key === "sprech") return p.events.filter(e => e.type === "sprech").reduce((n, e) => n + units(e), 0);
   if (key === "proba") return p.events.filter(e => e.type === "proba").length;
   if (key === "akut") return p.events.filter(e => e.type === "akut").reduce((n, e) => n + units(e), 0);
-  return p.events.filter(e => e.type === "sitzung" && e.sec === key).reduce((n, e) => n + (e.double ? 2 : 1), 0);   // Doppelstunde = 2
+  return p.events.filter(e => isRL(e) && e.sec === key).reduce((n, e) => n + (e.type === "sitzung" && e.double ? 2 : 1), 0);   // Doppelstunde = 2, Gruppe (100 min) = 1
 }
 
 /* Abschnitts-Auswertung für einen Patienten */
@@ -327,7 +344,9 @@ function info(p) {
   }
   else { lv = "ok"; msg = "Alles im Plan"; }
   const frac = limit ? Math.min(1, used / limit) : 1;
-  return { secs, now, def, limit, used, left, path, idx, next, antrag, lv, msg, frac, color: LV[lv], warn, cnt, remind, trigNext };
+  // "Antrag gestellt" anbieten, wenn die Antrags-Erinnerung läuft bzw. das Kontingent zur Neige geht oder voll ist
+  const applyDue = (!!remind && remind.kind === "antrag") || (antrag && (left <= 0 || (!trig && lv === "soon")));
+  return { secs, now, def, limit, used, left, path, idx, next, antrag, lv, msg, frac, color: LV[lv], warn, cnt, remind, trigNext, applyDue };
 }
 /* Sortierschlüssel "next": am dringendsten (überfällig) zuerst, dann nach Abstand zur nächsten Erinnerung */
 const order = p => {
@@ -405,6 +424,11 @@ function render() {
   document.getElementById("hint").innerHTML = hintHtml();
   document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === state.tab));
   document.getElementById("view").innerHTML = state.tab === "overview" ? viewOverview() : state.tab === "archive" ? viewArchive() : viewPatient();
+  if (state.scrollTo) {   // Ansicht zur Auswahl / zum Bearbeiten-Formular springen lassen, nach dem Speichern nach oben
+    const t = state.scrollTo; state.scrollTo = null;
+    const go = () => { if (t === "top") window.scrollTo({ top: 0, behavior: "smooth" }); else { const el = document.getElementById(t); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); } };
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(go);
+  }
 }
 
 /* ---------- Einzelner Patient ---------- */
@@ -453,91 +477,108 @@ function patientForm(p) {
 
 function secCard(p) {
   const i = info(p);
+  const done = p.status === "abgeschlossen";
   const minInfo = i.def.k === "sprech" || i.def.k === "akut" ? ` <span class="meta">(${i.used * 25} von ${i.limit * 25} min)</span>` : "";
-  const pre = state.secPre || i.next?.k;
-  const form = state.showSecForm ? `<form id="fSec" style="margin-top:12px">
-      <div class="row"><label>Neuer Abschnitt <select name="sec">${SECS.map(s => `<option value="${s.k}" ${pre === s.k ? "selected" : ""}>${s.label}</option>`).join("")}</select></label>
-      <label>Beginn <input type="date" name="start" value="${today()}"></label></div>
-      <button class="primary" type="submit">Abschnitt beginnen</button>
-      <button class="ghost" type="button" data-act="cancelSec">Abbrechen</button></form>` : "";
   const startForm = state.showStartForm ? `<form id="fStart" style="margin-top:12px">
-      <div class="row"><label>Beginn von ${esc(i.def.label)} <input type="date" name="start" required value="${esc(i.now.start)}"></label></div>
+      <label class="dt">Beginn <input type="date" name="start" required value="${esc(i.now.start)}"></label>
       <button class="primary" type="submit">Speichern</button>
       <button class="ghost" type="button" data-act="cancelStart">Abbrechen</button></form>` : "";
-  const hasSitz = p.events.some(e => e.type === "sitzung");
+  // Zeile 2 nur bei Bedarf: Antrag fällig / gestellt, Kontingent voll
+  const ctx = done ? "" : [
+    !p.applied && i.applyDue ? `<button class="ghost" data-act="markApplied">📨 Antrag gestellt</button>` : "",
+    p.applied ? `<button class="ghost" data-act="unmarkApplied">Antrag zurücknehmen</button>` : "",
+    i.left <= 0 ? `<button class="ghost" data-act="newSec">➡ Neuer Abschnitt</button>` : ""
+  ].join("");
   return `<div class="card sec" style="--lv:${i.def.color}">
     <div class="secline"><span class="big" style="color:${i.def.color}">${i.def.label}</span>
-      <span class="meta">seit ${fmt(i.now.start)}</span></div>
+      ${done ? `<span class="meta">seit ${fmt(i.now.start)}</span>` : `<button class="linkb" data-act="editStart">seit ${fmt(i.now.start)} ✎</button>`}</div>
     <div class="secline"><span><b>${i.used}</b> von <b>${i.limit}</b> ${i.def.unit}${minInfo}</span>
       <span style="color:${i.color};font-weight:700">${i.left > 0 ? "noch " + i.left : i.left === 0 ? "voll" : (-i.left) + " drüber"}</span></div>
     ${stepBar(p, false)}
     <div class="alert" style="--lv:${i.color}">${i.lv === "ok" ? "✅" : i.lv === "applied" ? "📨" : i.lv === "done" ? "🏁" : "⚠️"} ${esc(i.msg)}</div>
-    ${form}${startForm}
-    <div class="btns">
-      ${p.status !== "abgeschlossen" ? `<button class="primary" data-act="openAdd">+ Termin eintragen</button>` : ""}
-      ${!state.showStartForm ? `<button class="ghost" data-act="editStart">📅 Beginn ändern</button>` : ""}
-      ${hasSitz ? `<button class="ghost" data-act="recalc">🔄 Zuordnung neu berechnen</button>` : ""}
-      ${p.status !== "abgeschlossen" && !p.applied && (i.antrag || i.remind?.kind === "antrag") ? `<button class="ghost" data-act="markApplied">📨 Antrag gestellt</button>` : ""}
-      ${p.applied ? `<button class="ghost" data-act="unmarkApplied">Antrag zurücknehmen</button>` : ""}
-      ${!state.showSecForm && p.status !== "abgeschlossen" && i.now.key === "sprech" ? `<button class="ghost" data-act="startAkut">➡ Akuttherapie</button>` : ""}
-      ${!state.showSecForm && p.status !== "abgeschlossen" ? `<button class="ghost" data-act="newSec">➡ Neuer Abschnitt</button>` : ""}
-      ${p.status !== "abgeschlossen" ? `<button class="ghost" data-act="finish">🏁 Therapie abschließen</button>` : ""}
-      ${p.sections.length > 1 ? `<button class="ghost danger" data-act="undoSec">Abschnitt rückgängig</button>` : ""}
-    </div></div>`;
+    ${startForm}
+    ${done ? "" : `<div class="btns"><button class="primary" data-act="openAdd">+ Termin eintragen</button><button class="ghost" data-act="openOther">Sonstiges</button></div>`}
+    ${ctx ? `<div class="btns" style="margin-top:8px">${ctx}</div>` : ""}</div>`;
 }
+
+/* Hilfetexte (Tippen auf das kleine ⓘ) */
+const HELP = {
+  sitzung: "Richtlinientherapie – zählt im Abschnitt, Doppelstunde = 2",
+  einzel: "Psychotherapeutisches Gespräch, 10-min-Schritte, max. 150 min pro Quartal",
+  gruppe: "Gruppentherapie, 100 min – zählt als 1 Stunde im Abschnitt",
+  sprech: "Psychotherapeutische Sprechstunde, 25-min-Einheiten, max. 6",
+  proba: "Probatorische Sitzung, max. 4",
+  akut: "Akuttherapie, 25-min-Einheiten, max. 24"
+};
+const secHint = (p, date, kind) => "→ " + (SEC[secAt(p, date)]?.label || "") + (kind === "gruppe" ? " · 100 min = 1 Std." : "");
 
 /* Termin eintragen: Schritt 1 = Art wählen, Schritt 2 = Details */
 function addCard(p) {
   const a = state.add;
   if (!a) return "";
+  if (a.kind === "other") return otherCard(p, a);
   const key = info(p).now.key;
   const rec = key === "sprech" ? "sprech" : key === "proba" ? "proba" : key === "akut" ? "akut" : "sitzung";
-  if (a.kind === "other") return eventForm(p, null, "antrag");   // Sonstiges: Antrag, Pause, Abschluss …
   if (!a.kind) {
-    const opts = [["sitzung", "RL-Therapie", "zählt im aktuellen Abschnitt"],
-                  ["einzel", "PT-Einzelgespräch", "mit Minuten, pro Quartal"],
-                  ["sprech", "Sprechstunde", "25-min-Einheiten, max. 6"],
-                  ["proba", "Probatorik", "max. 4 Sitzungen"],
-                  ["akut", "Akuttherapie", "25-min-Einheiten, max. 24"],
-                  ["other", "Sonstiges", "Antrag, Pause, Abschluss …"]];
-    return `<div class="card"><h3>Was war es?</h3>
-      <div class="kinds">${opts.map(([k, t, d]) => `<button class="kind ${k === rec ? "rec" : ""}" data-addkind="${k}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
-      <button class="ghost" data-act="cancelAdd" style="margin-top:10px">Abbrechen</button></div>`;
+    const opts = [["sitzung", "RL-Th<sup>ie</sup>"], ["einzel", "PTG"], ["gruppe", "Gruppe"],
+                  ["sprech", "SStd."], ["proba", "Probatorik"], ["akut", "Akut-Th<sup>ie</sup>"]];
+    return `<div class="card"><div class="kinds">${opts.map(([k, t]) => `<button class="kind ${k === rec ? "rec" : ""}" data-addkind="${k}">${t}<span class="ibtn" data-help="${k}">ⓘ</span></button>`).join("")}</div>
+      ${a.help ? `<p class="meta helpline">${HELP[a.help]}</p>` : ""}
+      <button class="ghost" data-act="cancelAdd" style="margin-top:8px">Abbrechen</button></div>`;
   }
-  const chips = (list, def) => `<div class="chips">${list.map(([v, t]) => `<label class="chip"><input type="radio" name="minutes" value="${v}" ${v === def ? "checked" : ""}> ${t}</label>`).join("")}</div>`;
-  let extra = "", hint = "";
-  if (a.kind === "einzel") {
+  const chips = (list, def) => `<div class="field-title">Minuten</div><div class="chips tight">${list.map(v => `<label class="chip"><input type="radio" name="minutes" value="${v}" ${v === def ? "checked" : ""}>${v}</label>`).join("")}</div>`;
+  let extra = "", hint = "", name = "";
+  if (a.kind === "sitzung") {
+    name = "RL-Th<sup>ie</sup>"; hint = secHint(p, today(), "sitzung");
+    extra = `<div class="chips tight"><label class="chip"><input type="radio" name="dbl" value="1" checked>Einzelstunde</label>
+      <label class="chip"><input type="radio" name="dbl" value="2">Doppelstunde</label></div>`;
+  } else if (a.kind === "einzel") {
     const q = quarterInfo();
-    extra = `<div class="field-title">Minuten</div>${chips([[25, "25"], [50, "50"], [75, "75"], [100, "100"]], 50)}
-      <label style="margin-bottom:10px">oder andere Minutenzahl <input type="number" name="minOther" inputmode="numeric" min="1" max="600" placeholder="z. B. 40"></label>`;
-    hint = `Bisher in ${q.label}: ${einzelMin(p)} min`;
+    name = "PTG"; hint = `${q.label}: ${einzelMin(p)}${p.ins === "privat" ? "" : " von " + EINZEL_CAP} min`;
+    extra = `<div class="field-title">Minuten</div><div class="chips tight">${[50, 60, 100].map(v => `<label class="chip"><input type="radio" name="minutes" value="${v}" ${v === 50 ? "checked" : ""}>${v}</label>`).join("")}
+      <input type="number" name="minOther" inputmode="numeric" min="10" max="600" step="10" placeholder="frei"></div>`;
+  } else if (a.kind === "gruppe") {
+    name = "Gruppe"; hint = secHint(p, today(), "gruppe");
   } else if (a.kind === "sprech") {
-    extra = `<div class="field-title">Wie lang?</div>${chips([[50, "50 min (2×25)"], [25, "25 min"], [75, "3×25 (75 min)"], [100, "2×50 (100 min)"]], 50)}`;
     const u = p.events.filter(e => e.type === "sprech").reduce((n, e) => n + units(e), 0);
-    hint = `Bisher ${u} von ${p.limits.sprech} Einheiten (${u * 25} min)`;
+    name = "SStd."; hint = `${u} von ${p.limits.sprech} Einheiten`;
+    extra = chips([25, 50, 75, 100], 50);
   } else if (a.kind === "akut") {
-    extra = `<div class="field-title">Wie lang?</div>${chips([[50, "50 min (2×25)"], [25, "25 min"], [75, "3×25 (75 min)"], [100, "2×50 (100 min)"]], 50)}`;
-    const u = usedIn(p, "akut");
-    hint = `Bisher ${u} von ${p.limits.akut} Einheiten (${u * 25} min)`;
+    name = "Akut-Th<sup>ie</sup>"; hint = `${usedIn(p, "akut")} von ${p.limits.akut} Einheiten`;
+    extra = chips([25, 50, 75, 100], 50);
   } else if (a.kind === "proba") {
     const n = p.events.filter(e => e.type === "proba").length;
-    hint = `Bisher ${n} von ${p.limits.proba} Probatorik-Sitzungen`;
-  } else {
-    extra = `<div class="field-title">Einzel- oder Doppelstunde?</div>
-      <div class="chips"><label class="chip"><input type="radio" name="dbl" value="1" checked> Einzelstunde</label>
-      <label class="chip"><input type="radio" name="dbl" value="2"> Doppelstunde</label></div>`;
-    hint = `Wird automatisch dem Abschnitt zugeordnet, der an diesem Datum lief (heute: ${SEC[secAt(p, today())].label}). Doppelstunde zählt als 2.`;
+    name = "Probatorik"; hint = `${n} von ${p.limits.proba} Sitzungen`;
   }
-  const name = { sitzung: "RL-Therapie", einzel: "PT-Einzelgespräch", sprech: "Sprechstunde", proba: "Probatorik", akut: "Akuttherapie" }[a.kind];
   return `<form id="fAdd" class="card">
-    <h3>${name}</h3><p class="meta" style="margin-top:0">${hint}</p>
+    <div class="fhead"><b>${name}</b><span class="meta" id="addHint">${hint}</span></div>
     <input type="hidden" name="kind" value="${a.kind}">
-    <div class="row"><label>Datum <input type="date" name="date" required value="${today()}"></label></div>
+    <label class="dt">Datum <input type="date" name="date" required value="${today()}"></label>
     ${extra}
-    <button class="primary" type="submit">Speichern</button>
-    <button class="ghost" type="button" data-act="backAdd">Zurück</button>
-    <button class="ghost" type="button" data-act="cancelAdd">Abbrechen</button>
+    <div class="btns" style="margin-top:4px">
+      <button class="primary" type="submit">Speichern</button>
+      <button class="ghost" type="button" data-act="backAdd">Zurück</button>
+      <button class="ghost" type="button" data-act="cancelAdd">Abbrechen</button>
+    </div>
   </form>`;
+}
+
+/* Sonstiges: Antrag, Abschnitt, Abschluss, Notiz (kurz), Zuordnung neu berechnen */
+function otherCard(p, a) {
+  const sub = a.sub;
+  const chip = (k, t) => `<button type="button" class="${sub === k ? "on" : ""}" data-othersub="${k}">${t}</button>`;
+  const dt = `<label class="dt">Datum <input type="date" name="date" required value="${today()}"></label>`;
+  const btns = txt => `<div class="btns" style="margin-top:4px"><button class="primary" type="submit">${txt}</button><button class="ghost" type="button" data-act="cancelAdd">Abbrechen</button></div>`;
+  let body = "";
+  if (sub === "antrag") body = dt + btns("Antrag gestellt");
+  else if (sub === "abschnitt") {
+    const pre = info(p).next?.k;
+    body = `<label class="dt">Abschnitt <select name="sec">${SECS.map(s => `<option value="${s.k}" ${pre === s.k ? "selected" : ""}>${s.label}</option>`).join("")}</select></label>${dt}${btns("Abschnitt beginnen")}`;
+  }
+  else if (sub === "abschluss") body = `${dt}<p class="meta" style="margin:0 0 6px">Die Therapie wandert danach ins Archiv.</p>${btns("Abschließen")}`;
+  else if (sub === "notiz") body = `<label class="dt">Notiz <input type="text" name="note" required maxlength="20" placeholder="max. 20 Zeichen"></label>${dt}${btns("Speichern")}`;
+  return `<div class="card"><div class="subchips">${chip("antrag", "Antrag")}${chip("abschnitt", "Abschnitt")}${chip("abschluss", "Abschluss")}${chip("notiz", "Notiz")}${p.events.some(isRL) ? `<button type="button" data-act="recalc">🔄 Neu berechnen</button>` : ""}</div>
+    ${body ? `<form id="fOther"><input type="hidden" name="sub" value="${sub}">${body}</form>` : `<button class="ghost" data-act="cancelAdd">Abbrechen</button>`}</div>`;
 }
 
 /* Einzelgespräche pro Quartal */
@@ -546,10 +587,21 @@ function einzelCard(p) {
   const q = quarterInfo(), min = einzelMin(p), gkv = p.ins !== "privat";
   const pct = Math.min(100, Math.round(min / EINZEL_CAP * 100));
   const col = !gkv ? LV.applied : min >= EINZEL_CAP ? LV.over : min >= EINZEL_CAP - 50 ? LV.soon : LV.ok;
-  return `<div class="card" style="--lv:${col}"><div class="secline"><b>Einzelgespräche ${q.label}</b>
+  return `<div class="card" style="--lv:${col}"><div class="secline"><b>PTG ${q.label}</b>
     <span style="color:${col};font-weight:700">${gkv ? `${min} von ${EINZEL_CAP} min` : `${min} min`}</span></div>
     ${gkv ? `<div class="prog"><i style="width:${pct}%"></i></div>
     <div class="meta" style="margin-top:6px">${min >= EINZEL_CAP ? "Kontingent für dieses Quartal voll" : "noch " + (EINZEL_CAP - min) + " min"} • Quartalsende ${q.end}</div>` : ""}</div>`;
+}
+
+function evDetail(e) {
+  const sec = (SEC[e.sec] || {}).label || "";
+  if (e.type === "einzel") return `${e.minutes || "?"} min`;
+  if (e.type === "sprech" || e.type === "akut") return `${e.minutes || 50} min (${units(e)}×25)`;
+  if (e.type === "sitzung") return sec + (e.double ? " · Doppelstunde" : "");
+  if (e.type === "gruppe") return `${e.minutes || 100} min · ${sec}`;
+  if (e.type === "abschnitt") return sec;
+  if (e.type === "notiz") return e.note || "";
+  return "";
 }
 
 function patientDetail(p) {
@@ -558,7 +610,7 @@ function patientDetail(p) {
   const form = state.showEventForm ? eventForm(p, state.editEvent ? p.events.find(e => e.id === state.editEvent) : null) : "";
   const tl = evs.length ? `<div class="tl">${evs.slice().reverse().map(e => {
       const t = TYPES[e.type] || TYPES.erst;
-      const det = e.type === "einzel" ? `${e.minutes || "?"} min` : e.type === "sprech" ? `${e.minutes || 50} min (${units(e)}×25)` : e.type === "akut" ? `${e.minutes || 50} min (${units(e)}×25)` : e.type === "sitzung" ? (SEC[e.sec]?.label || "") + (e.double ? " · Doppelstunde" : "") : e.type === "abschnitt" ? (SEC[e.sec]?.label || "") : "";
+      const det = evDetail(e);
       return `<div class="ev" style="--c:${t.color}">
         <div class="d">${fmt(e.date)}</div>
         <div class="t"><span class="tag">${t.label}</span>${esc(det)}</div>
@@ -572,7 +624,7 @@ function patientDetail(p) {
     <div class="meta">Beginn ${fmt(p.start)} • ${days} Tage • Status: ${STATUS[p.status]}</div>
   </div>
   ${secCard(p)}
-  ${addCard(p)}
+  <div id="addAnchor">${addCard(p)}</div>
   ${einzelCard(p)}
   <div class="card">
     <div class="phead"><h3 style="margin:0;flex:1">Verlauf</h3></div>
@@ -580,23 +632,25 @@ function patientDetail(p) {
   </div>`;
 }
 
-function eventForm(p, e, defType) {
+function eventForm(p, e) {
   const keys = [...p.sections].sort((a, b) => a.start.localeCompare(b.start)).map(s => s.key).filter((k, n, a) => a.indexOf(k) === n);
-  const type = e?.type || defType || "sitzung";
-  const selSec = e?.type === "sitzung" ? e.sec : "";
+  const type = e?.type || "sitzung";
+  const rl = type === "sitzung" || type === "gruppe";
+  const selSec = rl ? e?.sec : "";
   return `<form id="fEvent" class="card" style="background:#f8fafb;box-shadow:none;border:1px solid var(--line)">
-    ${e ? "" : `<h3>Sonstiges</h3>`}
     <div class="row">
       <label>Datum <input type="date" name="date" required value="${esc(e?.date || today())}"></label>
       <label>Art <select name="type">${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${type === k ? "selected" : ""}>${v.label}</option>`).join("")}</select></label>
     </div>
-    <div class="row" id="secField" style="${type === "sitzung" ? "" : "display:none"}">
-      <label>Abschnitt (nur RL-Therapie)
+    <div class="row" id="secField" style="${rl ? "" : "display:none"}">
+      <label>Abschnitt
         <select name="sec"><option value="">automatisch nach Datum</option>${keys.map(k => `<option value="${k}" ${k === selSec ? "selected" : ""}>${esc(SEC[k]?.label || k)}</option>`).join("")}</select></label>
-      <label>Länge
+      <label id="dblField" style="${type === "sitzung" ? "" : "display:none"}">Länge
         <select name="dbl"><option value="1">Einzelstunde</option><option value="2" ${e?.double ? "selected" : ""}>Doppelstunde</option></select></label>
     </div>
-    <label style="margin-bottom:10px">Minuten (nur Einzelgespräch / Sprechstunde / Akut) <input type="number" name="minutes" inputmode="numeric" min="0" max="600" value="${esc(e?.minutes ?? "")}"></label>
+    <label id="noteField" style="margin-bottom:10px${type === "notiz" ? "" : ";display:none"}">Notiz (max. 20 Zeichen)
+      <input type="text" name="note" maxlength="20" value="${esc(e?.note || "")}"></label>
+    <label style="margin-bottom:10px">Minuten (PTG / SStd. / Akut / Gruppe) <input type="number" name="minutes" inputmode="numeric" min="0" max="600" value="${esc(e?.minutes ?? "")}"></label>
     <button class="primary" type="submit">Speichern</button>
     <button class="ghost" type="button" data-act="cancelEvent">Abbrechen</button>
   </form>`;
@@ -613,7 +667,7 @@ function demoCard() {
 /* ---------- Archiv (abgeschlossene Therapien) ---------- */
 function viewArchive() {
   const ps = sortPatients(db.patients.filter(p => p.status === "abgeschlossen"));
-  if (!ps.length) return `<div class="card empty">Das Archiv ist leer. Abgeschlossene Therapien erscheinen hier.<br><small>Abschließen: im Einzelnen Patienten auf „🏁 Therapie abschließen“ tippen.</small></div>`;
+  if (!ps.length) return `<div class="card empty">Das Archiv ist leer. Abgeschlossene Therapien erscheinen hier.<br><small>Abschließen: im Einzelnen Patienten unter „Sonstiges“ → „Abschluss“.</small></div>`;
   const rows = ps.map(p => {
     const i = info(p);
     const ends = p.events.filter(e => e.type === "abschluss").map(e => e.date).sort();
@@ -640,7 +694,7 @@ function viewOverview() {
   const rows = ps.map(p => {
     const i = info(p);
     const em = einzelMin(p);
-    const einzelLine = em > 0 ? `<span class="sub">Einzelgespräche ${q.label}: ${p.ins === "privat" ? em + " min" : em + " / " + EINZEL_CAP + " min"}</span>` : "";
+    const einzelLine = em > 0 ? `<span class="sub">PTG ${q.label}: ${p.ins === "privat" ? em + " min" : em + " / " + EINZEL_CAP + " min"}</span>` : "";
     return `
     <div class="due" data-open="${p.id}" style="--lv:${i.color}">
       <span class="badge" style="background:${i.def.color}">${esc(p.code)}</span>
@@ -697,11 +751,11 @@ function viewOverview() {
 
 /* ---------- Klicks ---------- */
 document.addEventListener("click", ev => {
-  const t = ev.target.closest("[data-tab],[data-sel],[data-act],[data-editev],[data-delev],[data-open],[data-addkind],[data-sort]");
+  const t = ev.target.closest("[data-tab],[data-sel],[data-act],[data-editev],[data-delev],[data-open],[data-addkind],[data-sort],[data-help],[data-othersub]");
   if (!t) return;
   const D = t.dataset;
   const p = cur();
-  const resetForms = () => { state.newPatient = state.editPatient = state.showEventForm = state.showSecForm = state.showStartForm = false; state.editEvent = null; state.add = null; state.secPre = null; };
+  const resetForms = () => { state.newPatient = state.editPatient = state.showEventForm = state.showStartForm = false; state.editEvent = null; state.add = null; };
   if (D.sort) {
     // Zweites Tippen auf A-Z bzw. "nach Beginn" kehrt die Reihenfolge um; "next" hat nur eine Richtung
     const s = db.settings.sort;
@@ -712,16 +766,34 @@ document.addEventListener("click", ev => {
   else if (D.tab) { state.tab = D.tab; }
   else if (D.open) { state.tab = "patient"; state.sel = D.open; resetForms(); }
   else if (D.sel) { state.sel = D.sel; resetForms(); }
-  else if (D.addkind) state.add = { kind: D.addkind };
-  else if (D.editev) { state.editEvent = D.editev; state.showEventForm = true; }
-  else if (D.delev) { if (confirm("Eintrag löschen?")) { p.events = p.events.filter(e => e.id !== D.delev); save(); } }
+  else if (D.help) state.add = { kind: null, help: state.add && state.add.help === D.help ? null : D.help };   // ⓘ: Hilfezeile ein/aus
+  else if (D.othersub) { state.add = { kind: "other", sub: D.othersub }; state.scrollTo = "addAnchor"; }
+  else if (D.addkind) { state.add = { kind: D.addkind }; state.scrollTo = "addAnchor"; }
+  else if (D.editev) { state.editEvent = D.editev; state.showEventForm = true; state.scrollTo = "fEvent"; }
+  else if (D.delev) {
+    const e = p.events.find(x => x.id === D.delev);
+    const sec = e && e.type === "abschnitt" && p.sections.length > 1 ? p.sections.find(s => s.key === e.sec && s.start === e.date) : null;
+    if (sec) {
+      // Löscht man den Eintrag "Neuer Abschnitt", verschwindet auch der Abschnitt (ersetzt "Abschnitt rückgängig")
+      if (confirm("Eintrag und den Abschnitt „" + (SEC[sec.key] ? SEC[sec.key].label : sec.key) + "“ löschen? Die Stunden werden dem passenden Abschnitt neu zugeordnet.")) {
+        p.sections = p.sections.filter(x => x !== sec); p.applied = "";
+        p.events = p.events.filter(x => x.id !== D.delev);
+        p.events.forEach(x => { if (isRL(x) && !p.sections.some(s => s.key === x.sec)) x.sec = secAt(p, x.date); });
+        save();
+      }
+    } else if (confirm("Eintrag löschen?")) {
+      if (e && e.type === "antrag" && p.applied === e.date) p.applied = "";
+      p.events = p.events.filter(x => x.id !== D.delev); save();
+    }
+  }
   else if (D.act === "newPatient") { resetForms(); state.newPatient = true; }
   else if (D.act === "goNew") { state.tab = "patient"; resetForms(); state.newPatient = true; }
   else if (D.act === "editPatient") state.editPatient = true;
   else if (D.act === "cancelPatient") state.newPatient = state.editPatient = false;
   else if (D.act === "cancelEvent") { state.showEventForm = false; state.editEvent = null; state.add = null; }
-  else if (D.act === "openAdd") state.add = { kind: null };
-  else if (D.act === "backAdd") state.add = { kind: null };
+  else if (D.act === "openAdd") { state.add = { kind: null }; state.scrollTo = "addAnchor"; }
+  else if (D.act === "openOther") { state.add = { kind: "other", sub: null }; state.scrollTo = "addAnchor"; }
+  else if (D.act === "backAdd") { state.add = { kind: null }; state.scrollTo = "addAnchor"; }
   else if (D.act === "cancelAdd") state.add = null;
   else if (D.act === "addDemo") { db.patients.push(...demoPatients()); save(); }
   else if (D.act === "removeDemo") {
@@ -730,15 +802,7 @@ document.addEventListener("click", ev => {
       if (!cur()) state.sel = firstSel();
     }
   }
-  else if (D.act === "newSec") { state.secPre = null; state.showSecForm = true; }
-  else if (D.act === "startAkut") { state.secPre = "akut"; state.showSecForm = true; }
-  else if (D.act === "cancelSec") { state.showSecForm = false; state.secPre = null; }
-  else if (D.act === "finish") {
-    if (confirm("Therapie von " + p.code + " abschließen und ins Archiv verschieben? Du kannst sie später zurückholen.")) {
-      p.status = "abgeschlossen"; p.events.push({ id: uid(), date: today(), type: "abschluss" });
-      save(); resetForms(); state.sel = firstSel();
-    }
-  }
+  else if (D.act === "newSec") { state.add = { kind: "other", sub: "abschnitt" }; state.scrollTo = "addAnchor"; }
   else if (D.act === "unarchive") {
     const q = db.patients.find(x => x.id === D.id);
     if (q) { q.status = "laufend"; save(); state.sel = q.id; }
@@ -746,18 +810,10 @@ document.addEventListener("click", ev => {
   else if (D.act === "editStart") state.showStartForm = true;
   else if (D.act === "cancelStart") state.showStartForm = false;
   else if (D.act === "recalc") {
-    if (confirm("Alle Richtlinien-Sitzungen von " + p.code + " werden anhand ihres Datums neu den Abschnitten zugeordnet. Manuelle Zuordnungen gehen dabei verloren. Fortfahren?")) recalcSec(p);
+    if (confirm("Alle RL-Thie- und Gruppen-Stunden von " + p.code + " werden anhand ihres Datums neu den Abschnitten zugeordnet. Manuelle Zuordnungen gehen dabei verloren. Fortfahren?")) { recalcSec(p); state.add = null; }
   }
   else if (D.act === "markApplied") { p.applied = today(); p.events.push({ id: uid(), date: today(), type: "antrag" }); save(); }
   else if (D.act === "unmarkApplied") { p.applied = ""; save(); }
-  else if (D.act === "undoSec") {
-    if (confirm("Den zuletzt begonnenen Abschnitt rückgängig machen?")) {
-      const last = info(p).now;
-      p.sections = p.sections.filter(x => x !== last && !(x.key === last.key && x.start === last.start)); p.applied = "";
-      p.events.forEach(e => { if (e.type === "sitzung" && !p.sections.some(s => s.key === e.sec)) e.sec = secAt(p, e.date); });   // Sitzungen des entfernten Abschnitts nicht verwaist lassen
-      save();
-    }
-  }
   else if (D.act === "delPatient") {
     if (confirm("Patient " + p.code + " mit allen Einträgen endgültig löschen?")) {
       db.patients = db.patients.filter(x => x.id !== state.sel); save();
@@ -767,11 +823,16 @@ document.addEventListener("click", ev => {
   render();
 });
 
-/* Abschnitts-Auswahl im Eintragsformular nur bei Richtlinientherapie zeigen */
+/* Felder im Bearbeiten-Formular je nach Art zeigen; Abschnitts-Hinweis beim Datumswechsel aktualisieren */
 document.addEventListener("change", ev => {
-  if (ev.target.matches("#fEvent select[name=type]")) {
-    const l = document.getElementById("secField");
-    if (l) l.style.display = ev.target.value === "sitzung" ? "" : "none";
+  const t = ev.target, show = (id, on) => { const l = document.getElementById(id); if (l) l.style.display = on ? "" : "none"; };
+  if (t.matches("#fEvent select[name=type]")) {
+    show("secField", t.value === "sitzung" || t.value === "gruppe");
+    show("dblField", t.value === "sitzung");
+    show("noteField", t.value === "notiz");
+  } else if (t.matches("#fAdd input[name=date]")) {
+    const k = t.form.elements.kind.value, h = document.getElementById("addHint"), p = cur();
+    if (h && p && (k === "sitzung" || k === "gruppe") && t.value) h.textContent = secHint(p, t.value, k);
   }
 });
 
@@ -799,23 +860,29 @@ document.addEventListener("submit", ev => {
     let minutes = "";
     if (kind === "einzel") minutes = Number(f.get("minOther")) || Number(f.get("minutes")) || 50;
     if (kind === "sprech" || kind === "akut") minutes = Number(f.get("minutes")) || 50;
+    if (kind === "gruppe") minutes = 100;
     const ev = { id: uid(), date: f.get("date"), type: kind, minutes };
-    if (kind === "sitzung") { ev.sec = secAt(p, ev.date); if (f.get("dbl") === "2") ev.double = true; }
+    if (kind === "sitzung" || kind === "gruppe") ev.sec = secAt(p, ev.date);
+    if (kind === "sitzung" && f.get("dbl") === "2") ev.double = true;
     p.events.push(ev);
-    state.add = null; save();
+    state.add = null; state.scrollTo = "top"; save();
   } else if (id === "fEvent") {
     const p = cur();
     const data = { date: f.get("date"), type: f.get("type"), minutes: f.get("minutes") ? Number(f.get("minutes")) : "" };
-    if (data.type === "sitzung") { data.sec = f.get("sec") || secAt(p, data.date); data.double = f.get("dbl") === "2"; }
+    if (data.type === "sitzung" || data.type === "gruppe") data.sec = f.get("sec") || secAt(p, data.date);
+    if (data.type === "sitzung") data.double = f.get("dbl") === "2";
+    if (data.type === "gruppe" && !data.minutes) data.minutes = 100;
+    if (data.type === "notiz") data.note = String(f.get("note") || "").trim().slice(0, 20);
     if (state.editEvent) Object.assign(p.events.find(e => e.id === state.editEvent), data);
     else p.events.push({ id: uid(), ...data });
     state.showEventForm = false; state.editEvent = null; state.add = null; save();
-  } else if (id === "fSec") {
-    const p = cur(); const key = f.get("sec"), start = f.get("start");
-    p.sections.push({ key, start });
-    p.applied = "";
-    p.events.push({ id: uid(), date: start, type: "abschnitt", sec: key });
-    state.showSecForm = false; state.secPre = null; save();
+  } else if (id === "fOther") {
+    const p = cur(), sub = f.get("sub"), date = f.get("date");
+    if (sub === "antrag") { p.applied = date; p.events.push({ id: uid(), date, type: "antrag" }); }
+    else if (sub === "abschnitt") { const key = f.get("sec"); p.sections.push({ key, start: date }); p.applied = ""; p.events.push({ id: uid(), date, type: "abschnitt", sec: key }); }
+    else if (sub === "abschluss") { p.status = "abgeschlossen"; p.events.push({ id: uid(), date, type: "abschluss" }); state.sel = firstSel(); }
+    else if (sub === "notiz") { const note = String(f.get("note") || "").trim().slice(0, 20); if (!note) return; p.events.push({ id: uid(), date, type: "notiz", note }); }
+    state.add = null; state.scrollTo = "top"; save();
   } else if (id === "fStart") {
     const p = cur(), now = info(p).now, old = now.start, nu = f.get("start");
     state.showStartForm = false;
@@ -824,7 +891,7 @@ document.addEventListener("submit", ev => {
       const ab = p.events.find(e => e.type === "abschnitt" && e.sec === now.key && e.date === old);
       if (ab) ab.date = nu;
       save();
-      if (p.events.some(e => e.type === "sitzung") && confirm("Beginn geändert. Sollen die Richtlinien-Sitzungen jetzt anhand ihres Datums neu den Abschnitten zugeordnet werden?\n\n(Manuelle Zuordnungen gehen dabei verloren.)")) recalcSec(p);
+      if (p.events.some(isRL) && confirm("Beginn geändert. Sollen die RL-Thie- und Gruppen-Stunden jetzt anhand ihres Datums neu den Abschnitten zugeordnet werden?\n\n(Manuelle Zuordnungen gehen dabei verloren.)")) recalcSec(p);
     }
   } else if (id === "fSettings") {
     db.settings.warn = Math.max(0, parseInt(f.get("warn"), 10) || 0); save();
